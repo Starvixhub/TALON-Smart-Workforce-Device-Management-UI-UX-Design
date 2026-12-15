@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALON — Smart Workforce & Device Management UI/UX Showcase</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            shell: '#F7F5EE',
+            creamTint: '#FBF9F1',
+            goldAccent: '#F8D43A',
+            goldDeep: '#E2BA1E',
+            charcoal: '#1D1D1B',
+            ink: '#171716',
+            muted: '#6E6B62',
+            emeraldStatus: '#2E7D5B',
+            indigoStatus: '#4F5BD5',
+            slateBackdrop: '#A6ADB5',
+          },
+          boxShadow: {
+            phone: '0 28px 65px -20px rgba(20, 23, 27, 0.42), 0 8px 20px -6px rgba(20, 23, 27, 0.16)',
+            pill: '0 4px 14px rgba(23, 23, 22, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(248, 212, 58, 0.18) 0%, transparent 45%),
+        linear-gradient(145deg, #B4BBC3 0%, #9FA7B0 55%, #8D959F 100%);
+      color: #171716;
+      min-height: 100vh;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .striped-pill {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(23, 23, 22, 0.14),
+        rgba(23, 23, 22, 0.14) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+
+    .phone-surface-gradient {
+      background: linear-gradient(180deg, #F8F6EF 0%, #F9F7EE 58%, #F6ECC0 100%);
+    }
+
+    .talon-page { position: relative; }
+    .topbar { min-height: 52px; }
+    .brand-mark {
+      width: 29px;
+      height: 29px;
+      border-radius: 10px;
+      background: #1D1D1B;
+      display: grid;
+      place-items: center;
+      transform: rotate(-6deg);
+    }
+    .brand-mark span {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: #F8D43A;
+    }
+
+    .portfolio-layout {
+      display: grid;
+      grid-template-columns: minmax(235px, 285px) minmax(0, 1fr);
+      gap: clamp(28px, 4vw, 60px);
+      align-items: center;
+    }
+
+    .intro-panel { padding: 16px 0 24px; max-width: 300px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #2B2D30;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow > span {
+      width: 7px;
+      height: 7px;
+      background: #1D1D1B;
+      border-radius: 50%;
+    }
+    .intro-panel h1 {
+      font-size: clamp(42px, 4.2vw, 62px);
+      line-height: .99;
+      letter-spacing: -.07em;
+      font-weight: 800;
+      margin: 26px 0 18px;
+      color: #141517;
+    }
+    .intro-panel h1 em, .showcase-heading h2 em {
+      color: #1D1D1B;
+      font-style: normal;
+      background: #F8D43A;
+      padding: 0 7px;
+      border-radius: 10px;
+    }
+    .intro-copy {
+      color: #2C2F33;
+      font-size: 13px;
+      line-height: 1.85;
+      max-width: 265px;
+      font-weight: 500;
+    }
+    .intro-rule {
+      height: 1px;
+      background: rgba(20, 21, 23, .16);
+      margin: 24px 0 20px;
+    }
+    .feature-list { display: grid; gap: 16px; }
+    .feature-list > div { display: flex; align-items: flex-start; gap: 12px; }
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid rgba(20, 21, 23, .28);
+      background: rgba(255, 255, 255, 0.55);
+      color: #141517;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font: 700 9px 'JetBrains Mono', monospace;
+      flex: none;
+    }
+    .feature-list b { display: block; font-size: 11px; color: #141517; margin: 1px 0 3px; font-weight: 800; }
+    .feature-list small { display: block; color: #2E3135; font-size: 10px; line-height: 1.5; }
+    .intro-bottom {
+      margin-top: 28px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      color: #1D1D1B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2E7D5B;
+      box-shadow: 0 0 0 4px rgba(46, 125, 91, .16);
+    }
+
+    /* Three side-by-side mobile previews */
+    .device-showcase {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 24px);
+      align-items: start;
+    }
+    .showcase-heading {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .showcase-heading h2 {
+      font-size: clamp(23px, 2.2vw, 31px);
+      line-height: 1.15;
+      letter-spacing: -.05em;
+      font-weight: 800;
+      margin-top: 8px;
+      color: #141517;
+    }
+    .showcase-index {
+      font: 700 10px 'JetBrains Mono', monospace;
+      color: #1D1D1B;
+      padding-bottom: 4px;
+    }
+    .showcase-index i {
+      color: #1D1D1B;
+      background: #F8D43A;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-style: normal;
+      margin: 0 4px;
+    }
+
+    .device-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .device-caption {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px 12px;
+      color: #141517;
+    }
+    .device-caption > span {
+      background: #1D1D1B;
+      color: #F8D43A;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font: 700 9.5px 'JetBrains Mono', monospace;
+    }
+    .device-caption b { font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .device-caption small {
+      margin-left: auto;
+      color: #2B2E32;
+      font: 700 8px 'JetBrains Mono', monospace;
+      letter-spacing: .1em;
+    }
+
+    .device-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 760px;
+      border-radius: 44px;
+      padding: 9px;
+      background: #F5F3EC;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 28px 60px -22px rgba(20, 23, 27, 0.45), 0 6px 18px rgba(20, 23, 27, 0.14);
+    }
+    .device-frame > div.relative.flex-1 { border-radius: 36px; }
+
+    /* Styled Realm Footer matched to palette */
+    .realm-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      margin-top: 38px;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #1D1D1B 0%, #272724 100%);
+      color: #F8F6EF;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 40px -20px rgba(20, 23, 27, 0.5);
+    }
+
+    .footer-project {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-project::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F8D43A;
+      box-shadow: 0 0 0 5px rgba(248, 212, 58, 0.18);
+      flex: none;
+    }
+
+    .footer-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FAF8F5;
+    }
+
+    .footer-credit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C2BEB4;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-author {
+      color: #F8D43A;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .footer-brands {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-brands a {
+      color: #F8F6EF;
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-brands a:hover {
+      background: #F8D43A;
+      border-color: #F8D43A;
+      color: #171716;
+      transform: translateY(-1px);
+    }
+
+    .footer-divider {
+      color: #F8D43A;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    @media (max-width: 1180px) {
+      .portfolio-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; }
+      .device-showcase { gap: 12px; }
+      .device-frame { height: 700px; border-radius: 38px; padding: 8px; }
+      .device-frame > div.relative.flex-1 { border-radius: 31px; }
+    }
+
+    @media (max-width: 900px) {
+      .portfolio-layout { grid-template-columns: 1fr; }
+      .intro-panel { max-width: 680px; padding: 12px 0 6px; }
+      .intro-panel h1 { font-size: clamp(42px, 8vw, 60px); margin: 18px 0 12px; }
+      .intro-copy { max-width: 520px; }
+      .feature-list { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .device-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .device-frame { height: 650px; }
+    }
+
+    @media (max-width: 760px) {
+      .talon-page { padding-left: 14px; padding-right: 14px; }
+      .device-showcase { grid-template-columns: 1fr; gap: 26px; }
+      .device-card { max-width: 390px; margin: 0 auto; }
+      .device-frame { height: 740px; }
+      .feature-list { grid-template-columns: 1fr; gap: 12px; }
+      .realm-footer { flex-direction: column; align-items: flex-start; padding: 18px 20px; gap: 12px; }
+      .footer-credit { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-goldAccent/50 selection:text-ink">
+  <div class="talon-page min-h-screen w-full max-w-[1480px] mx-auto px-4 py-6 sm:px-7 lg:px-10 lg:py-9">
+    <header class="topbar flex flex-wrap items-center justify-between gap-4 mb-8">
+      <a class="brand-lockup flex items-center gap-3" href="#" aria-label="TALON home">
+        <span class="brand-mark"><span></span></span>
+        <span class="text-lg font-extrabold tracking-[0.12em] text-ink">TALON</span>
+        <span class="hidden sm:inline text-[11px] tracking-[0.14em] uppercase text-ink/75 border-l border-black/15 pl-3 font-semibold">Smart Workforce &amp; Device Management</span>
+      </a>
+      <div class="topbar-note hidden md:flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-ink/80 font-bold">
+        <span class="w-1.5 h-1.5 rounded-full bg-emeraldStatus"></span> HR &amp; Endpoint Suite <span class="mx-2 text-black/25">/</span> 01 — 03
+      </div>
+    </header>
+
+    <div class="portfolio-layout">
+      <aside class="intro-panel">
+        <p class="eyebrow"><span></span> HR &amp; Device Management</p>
+        <h1>People,<br><em>devices</em><br>&amp; trust in<br>one view.</h1>
+        <p class="intro-copy">A smart workforce and endpoint management experience for onboarding, fleet tracking, and session security.</p>
+        <div class="intro-rule"></div>
+        <div class="feature-list">
+          <div><span class="feature-icon">01</span><span><b>People &amp; hiring</b><small>Track pipeline ratios, roles, and start dates.</small></span></div>
+          <div><span class="feature-icon">02</span><span><b>Map session</b><small>Inspect assigned hardware and active regions.</small></span></div>
+          <div><span class="feature-icon">03</span><span><b>Security status</b><small>Monitor risk scores and live sign-in logs.</small></span></div>
+        </div>
+        <div class="intro-bottom"><span class="live-dot"></span> SMART WORKFORCE &amp; ENDPOINT SYSTEM</div>
+      </aside>
+
+      <section class="device-showcase" id="device-showcase" aria-label="TALON HR and device screens">
+        <div class="showcase-heading">
+          <div><span class="eyebrow">THE WORKSPACE EXPERIENCE</span><h2>One console.<br><em>Three perspectives.</em></h2></div>
+          <span class="showcase-index">01 <i>/</i> 03</span>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PHONE 1: PEOPLE DIRECTORY & HIRING PIPELINE               -->
+        <!-- ========================================================= -->
+        <div class="device-card" data-preview="people">
+          <div class="device-caption"><span>01</span><b>People &amp; hiring</b><small>WORKFORCE</small></div>
+          <main class="device-frame relative flex flex-col">
+            <div class="relative flex-1 w-full h-full phone-surface-gradient overflow-hidden flex flex-col">
+              <!-- Status Bar -->
+              <div class="flex items-center justify-between px-6 pt-3 pb-1 text-[11px] font-bold text-ink select-none">
+                <span class="font-mono">9:41</span>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 20h2.5v-5H2v5zm5.2 0h2.5v-9H7.2v9zm5.2 0h2.5V8h-2.5v12zm5.2 0h2.5V4h-2.5v16z" />
+                  </svg>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.3 16.4 10.6 16 12 16s2.7.4 3.5 1.1l1.4-1.4C15.7 14.6 13.9 14 12 14s-3.7.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.4 12.6 9.6 12 12 12s4.6.6 6.3 2.3l1.4-1.4C17.6 10.8 14.9 10 12 10s-5.6.8-7.7 2.9z" />
+                  </svg>
+                  <div class="w-5 h-2.5 rounded-[3px] border border-ink p-[1.5px] flex items-center">
+                    <div class="w-full h-full bg-ink rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Toast -->
+              <div
+                id="toast-people"
+                class="pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 absolute top-11 inset-x-4 z-30 bg-charcoal text-white text-[11px] font-semibold py-2 px-3.5 rounded-2xl shadow-lg flex items-center justify-between"
+              >
+                <span id="toast-msg-people">Updated</span>
+                <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+              </div>
+
+              <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-2 pb-4 space-y-3.5">
+                <!-- Header Actions -->
+                <div class="flex items-center justify-between">
+                  <button
+                    id="btn-people-back"
+                    type="button"
+                    aria-label="Back"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink transition"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      id="btn-add-person"
+                      type="button"
+                      aria-label="Add team member"
+                      class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink transition"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </button>
+
+                    <button
+                      id="btn-filter-people"
+                      type="button"
+                      aria-label="Filter team members"
+                      class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink transition"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 6h16M7 12h10M10 18h4" />
+                      </svg>
+                    </button>
+
+                    <button
+                      id="btn-export-people"
+                      type="button"
+                      class="h-9 px-3.5 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center gap-1.5 text-xs font-bold text-ink transition"
+                    >
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v12M7 10l5 5 5-5" />
+                        <path d="M5 20h14" />
+                      </svg>
+                      <span>Export</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-[28px] leading-none font-bold tracking-tight text-ink pt-0.5">
+                  People
+                </h1>
+
+                <!-- KPI Pill Bar -->
+                <div class="space-y-1.5">
+                  <div class="grid grid-cols-12 gap-1.5 text-[10px] font-semibold text-muted px-0.5">
+                    <span class="col-span-3">Interviews</span>
+                    <span class="col-span-4">Hired</span>
+                    <span class="col-span-2 truncate">Project time</span>
+                    <span class="col-span-3 text-right">Output</span>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 h-8">
+                    <button
+                      type="button"
+                      data-kpi="Interviews: 25%"
+                      class="kpi-pill h-full w-[54px] rounded-full bg-charcoal text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 hover:brightness-110 transition"
+                    >
+                      25%
+                    </button>
+                    <button
+                      type="button"
+                      data-kpi="Hired: 51%"
+                      class="kpi-pill h-full flex-1 rounded-full bg-goldAccent text-ink font-mono text-[10px] font-bold flex items-center justify-center hover:brightness-95 transition"
+                    >
+                      51%
+                    </button>
+                    <button
+                      type="button"
+                      data-kpi="Project time: 10%"
+                      class="kpi-pill h-full w-[44px] rounded-full bg-white/85 striped-pill border border-black/10 text-ink font-mono text-[10px] font-bold flex items-center justify-center shrink-0 transition"
+                    >
+                      10%
+                    </button>
+                    <button
+                      type="button"
+                      data-kpi="Output: 14%"
+                      class="kpi-pill h-full w-[52px] rounded-full bg-white/80 border border-black/15 text-ink font-mono text-[10px] font-bold flex items-center justify-center shrink-0 transition"
+                    >
+                      14%
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Employee Cards Container -->
+                <div id="people-list" class="space-y-2.5 pt-0.5"></div>
+              </div>
+            </div>
+          </main>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PHONE 2: DEVICES & MAP SESSION                            -->
+        <!-- ========================================================= -->
+        <div class="device-card" data-preview="devices-map">
+          <div class="device-caption"><span>02</span><b>Map session</b><small>HARDWARE</small></div>
+          <main class="device-frame relative flex flex-col">
+            <div class="relative flex-1 w-full h-full phone-surface-gradient overflow-hidden flex flex-col">
+              <!-- Status Bar -->
+              <div class="flex items-center justify-between px-6 pt-3 pb-1 text-[11px] font-bold text-ink select-none">
+                <span class="font-mono">9:41</span>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 20h2.5v-5H2v5zm5.2 0h2.5v-9H7.2v9zm5.2 0h2.5V8h-2.5v12zm5.2 0h2.5V4h-2.5v16z" />
+                  </svg>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.3 16.4 10.6 16 12 16s2.7.4 3.5 1.1l1.4-1.4C15.7 14.6 13.9 14 12 14s-3.7.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.4 12.6 9.6 12 12 12s4.6.6 6.3 2.3l1.4-1.4C17.6 10.8 14.9 10 12 10s-5.6.8-7.7 2.9z" />
+                  </svg>
+                  <div class="w-5 h-2.5 rounded-[3px] border border-ink p-[1.5px] flex items-center">
+                    <div class="w-full h-full bg-ink rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Toast -->
+              <div
+                id="toast-map"
+                class="pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 absolute top-11 inset-x-4 z-30 bg-charcoal text-white text-[11px] font-semibold py-2 px-3.5 rounded-2xl shadow-lg flex items-center justify-between"
+              >
+                <span id="toast-msg-map">Updated</span>
+                <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+              </div>
+
+              <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-2 pb-4 space-y-3">
+                <!-- Top Nav Pills -->
+                <div class="flex items-center justify-between gap-1.5">
+                  <button
+                    id="btn-map-back"
+                    type="button"
+                    aria-label="Back"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink shrink-0 transition"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-pill="Directory"
+                      class="top-pill h-8 px-3 rounded-full bg-white hover:bg-creamTint shadow-pill text-[11px] font-semibold text-ink transition"
+                    >
+                      Directory
+                    </button>
+                    <button
+                      type="button"
+                      data-pill="Org Chat"
+                      class="top-pill h-8 px-3 rounded-full bg-white hover:bg-creamTint shadow-pill text-[11px] font-semibold text-ink transition"
+                    >
+                      Org Chat
+                    </button>
+                  </div>
+
+                  <button
+                    id="btn-map-filter"
+                    type="button"
+                    aria-label="Device filters"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink shrink-0 transition"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M4 6h16M7 12h10M10 18h4" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Heading -->
+                <h1 class="text-[28px] leading-none font-bold tracking-tight text-ink">
+                  Devices
+                </h1>
+
+                <!-- Two Hardware Summary Cards -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button
+                    id="card-macbook-pro"
+                    type="button"
+                    class="bg-white hover:bg-creamTint active:scale-[0.99] rounded-[20px] p-3 text-left shadow-pill border border-black/[0.03] flex items-center gap-2.5 transition"
+                  >
+                    <svg class="w-10 h-8 shrink-0" viewBox="0 0 48 36" fill="none">
+                      <rect x="7" y="4" width="34" height="22" rx="2.5" fill="#232428" stroke="#D1D5DB" stroke-width="1.5" />
+                      <rect x="9.5" y="6.5" width="29" height="17" rx="1" fill="#18191C" />
+                      <path d="M3 27h42l-2 3.5a2 2 0 0 1-1.7 1H6.7a2 2 0 0 1-1.7-1L3 27z" fill="#D4D7DD" />
+                    </svg>
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-bold text-ink truncate">MacBook Pro</div>
+                      <div class="text-[10px] text-muted font-medium mt-0.5">2 items</div>
+                    </div>
+                  </button>
+
+                  <button
+                    id="card-iphone-pro"
+                    type="button"
+                    class="bg-white hover:bg-creamTint active:scale-[0.99] rounded-[20px] p-3 text-left shadow-pill border border-black/[0.03] flex items-center gap-2.5 transition"
+                  >
+                    <svg class="w-7 h-9 shrink-0" viewBox="0 0 32 42" fill="none">
+                      <rect x="6" y="2" width="20" height="38" rx="4" fill="#1A1A1C" stroke="#4B5563" stroke-width="1.5" />
+                      <rect x="8.5" y="4.5" width="15" height="33" rx="2.5" fill="#111214" />
+                      <rect x="13" y="4.5" width="6" height="2.2" rx="1" fill="#09090A" />
+                    </svg>
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-bold text-ink truncate">iPhone 16 Pro</div>
+                      <div class="text-[10px] text-muted font-medium mt-0.5">4 items</div>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Map Session Card -->
+                <div class="bg-white rounded-[24px] p-3.5 shadow-pill border border-black/[0.03] space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-ink">Map Session</h2>
+
+                    <div class="flex flex-col gap-1">
+                      <button
+                        id="btn-zoom-in"
+                        type="button"
+                        aria-label="Zoom in map"
+                        class="w-7 h-7 rounded-full bg-shell hover:bg-goldAccent/30 text-ink text-xs font-bold flex items-center justify-center border border-black/10 transition"
+                      >
+                        +
+                      </button>
+                      <button
+                        id="btn-zoom-out"
+                        type="button"
+                        aria-label="Zoom out map"
+                        class="w-7 h-7 rounded-full bg-shell hover:bg-goldAccent/30 text-ink text-xs font-bold flex items-center justify-center border border-black/10 transition"
+                      >
+                        &minus;
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Stylized World Map with Interactive Region Pins -->
+                  <div class="relative rounded-[18px] bg-[#FAF9F5] p-2 overflow-hidden border border-black/[0.04]">
+                    <svg id="world-map-svg" viewBox="0 0 320 148" class="w-full h-36 select-none">
+                      <g id="map-zoom-group" style="transform-origin: 160px 74px; transition: transform 0.25s ease;">
+                        <!-- North America -->
+                        <path
+                          d="M28 18 L92 14 L112 28 L96 48 L82 54 L88 68 L74 78 L58 66 L44 52 L24 38 Z"
+                          fill="#7A7C80"
+                          class="cursor-pointer hover:fill-[#5E6064] transition-colors"
+                          data-region="North America (7 active endpoints)"
+                        />
+                        <!-- South America -->
+                        <path
+                          d="M88 84 L114 88 L128 104 L114 134 L98 142 L92 122 L84 102 Z"
+                          fill="#9CA0A6"
+                          class="cursor-pointer hover:fill-[#7E8288] transition-colors"
+                          data-region="South America (4 active endpoints)"
+                        />
+                        <!-- Europe -->
+                        <path
+                          d="M148 24 L182 22 L192 38 L178 52 L154 50 L144 38 Z"
+                          fill="#C7CBD0"
+                          class="cursor-pointer hover:fill-[#AEB3B9] transition-colors"
+                          data-region="Europe (Austin, TX &amp; NYC hubs)"
+                        />
+                        <!-- Africa -->
+                        <path
+                          d="M146 58 L178 58 L194 78 L184 114 L164 120 L152 94 L140 76 Z"
+                          fill="#A9ADB3"
+                          class="cursor-pointer hover:fill-[#8E939A] transition-colors"
+                          data-region="EMEA Relay (1 active endpoint)"
+                        />
+                        <!-- Asia -->
+                        <path
+                          d="M192 24 L274 22 L292 48 L268 74 L234 78 L206 64 L190 46 Z"
+                          fill="#B8BCC2"
+                          class="cursor-pointer hover:fill-[#9FA4AA] transition-colors"
+                          data-region="APAC Hub (2 active endpoints)"
+                        />
+                        <!-- Australia -->
+                        <path
+                          d="M248 98 L282 98 L288 118 L264 126 L246 114 Z"
+                          fill="#B8BCC2"
+                          class="cursor-pointer hover:fill-[#9FA4AA] transition-colors"
+                          data-region="Oceania Hub (1 active endpoint)"
+                        />
+
+                        <!-- Highlighted US Cluster -->
+                        <path
+                          d="M54 46 L94 46 L92 64 L60 62 Z"
+                          fill="#2C2E33"
+                          class="cursor-pointer"
+                          data-region="United States (6 active sessions)"
+                        />
+
+                        <!-- Highlighted Hub Marker -->
+                        <path
+                          d="M167 44 L175 43 L174 50 L166 50 Z"
+                          fill="#F8D43A"
+                          class="cursor-pointer"
+                          data-region="HQ Sync Node (Active)"
+                        />
+
+                        <!-- Marker 1 -->
+                        <g class="map-pin cursor-pointer" transform="translate(66, 34)" data-region="Seattle &amp; West Coast (1 session)">
+                          <circle r="7.5" fill="#F8D43A" stroke="#FFFFFF" stroke-width="1.5" />
+                          <text y="3" text-anchor="middle" fill="#171716" font-size="8.5" font-weight="800" class="font-mono">1</text>
+                        </g>
+
+                        <!-- Marker 6 -->
+                        <g class="map-pin cursor-pointer" transform="translate(68, 56)" data-region="United States Central &amp; East (6 sessions)">
+                          <circle r="7.5" fill="#F8D43A" stroke="#FFFFFF" stroke-width="1.5" />
+                          <text y="3" text-anchor="middle" fill="#171716" font-size="8.5" font-weight="800" class="font-mono">6</text>
+                        </g>
+
+                        <!-- Marker 4 -->
+                        <g class="map-pin cursor-pointer" transform="translate(106, 102)" data-region="Latin America Hub (4 sessions)">
+                          <circle r="7.5" fill="#F8D43A" stroke="#FFFFFF" stroke-width="1.5" />
+                          <text y="3" text-anchor="middle" fill="#171716" font-size="8.5" font-weight="800" class="font-mono">4</text>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- Active Endpoint Footer inside Map Card -->
+                  <div class="pt-1 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <svg class="w-9 h-7 shrink-0" viewBox="0 0 48 36" fill="none">
+                        <rect x="8" y="5" width="32" height="20" rx="2" fill="#25272C" stroke="#D1D5DB" stroke-width="1.4" />
+                        <path d="M2 26h44l-2 3.5a2 2 0 0 1-1.7 1H5.7a2 2 0 0 1-1.7-1L2 26z" fill="#D4D7DD" />
+                      </svg>
+                      <div class="min-w-0">
+                        <div id="active-device-name" class="text-xs font-bold text-ink truncate">MacBook Air</div>
+                        <div id="active-device-ver" class="text-[10px] text-muted">Version M3</div>
+                      </div>
+                    </div>
+
+                    <button
+                      id="btn-device-menu"
+                      type="button"
+                      aria-label="Device options"
+                      class="w-7 h-7 rounded-full hover:bg-shell flex items-center justify-center text-ink transition"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="6" r="1.8" />
+                        <circle cx="12" cy="12" r="1.8" />
+                        <circle cx="12" cy="18" r="1.8" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="border-t border-dashed border-black/15 pt-2 flex items-center justify-between text-[10px]">
+                    <span id="active-device-loc" class="font-semibold text-ink flex items-center gap-1.5">
+                      <span class="inline-block w-3.5 h-2.5 rounded-[2px] bg-[#3C3B6E] border border-black/15"></span>
+                      Austin, Texas
+                    </span>
+                    <span id="active-device-time" class="text-muted font-mono">Sep 12, 13:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PHONE 3: SECURITY STATUS & SESSION HISTORY                -->
+        <!-- ========================================================= -->
+        <div class="device-card" data-preview="security-history">
+          <div class="device-caption"><span>03</span><b>Security status</b><small>SESSION LOGS</small></div>
+          <main class="device-frame relative flex flex-col">
+            <div class="relative flex-1 w-full h-full phone-surface-gradient overflow-hidden flex flex-col">
+              <!-- Status Bar -->
+              <div class="flex items-center justify-between px-6 pt-3 pb-1 text-[11px] font-bold text-ink select-none">
+                <span class="font-mono">9:41</span>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 20h2.5v-5H2v5zm5.2 0h2.5v-9H7.2v9zm5.2 0h2.5V8h-2.5v12zm5.2 0h2.5V4h-2.5v16z" />
+                  </svg>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.3 16.4 10.6 16 12 16s2.7.4 3.5 1.1l1.4-1.4C15.7 14.6 13.9 14 12 14s-3.7.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.4 12.6 9.6 12 12 12s4.6.6 6.3 2.3l1.4-1.4C17.6 10.8 14.9 10 12 10s-5.6.8-7.7 2.9z" />
+                  </svg>
+                  <div class="w-5 h-2.5 rounded-[3px] border border-ink p-[1.5px] flex items-center">
+                    <div class="w-full h-full bg-ink rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Toast -->
+              <div
+                id="toast-security"
+                class="pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 absolute top-11 inset-x-4 z-30 bg-goldAccent text-ink text-[11px] font-bold py-2 px-3.5 rounded-2xl shadow-lg flex items-center justify-between"
+              >
+                <span id="toast-msg-security">Updated</span>
+                <span class="w-2 h-2 rounded-full bg-charcoal"></span>
+              </div>
+
+              <div class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-2 pb-3 flex flex-col gap-3">
+                <!-- Top Nav Pills -->
+                <div class="flex items-center justify-between gap-1.5 px-0.5">
+                  <button
+                    id="btn-sec-back"
+                    type="button"
+                    aria-label="Back"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink shrink-0 transition"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-pill="Directory"
+                      class="top-pill h-8 px-3 rounded-full bg-white hover:bg-creamTint shadow-pill text-[11px] font-semibold text-ink transition"
+                    >
+                      Directory
+                    </button>
+                    <button
+                      type="button"
+                      data-pill="Org Chat"
+                      class="top-pill h-8 px-3 rounded-full bg-white hover:bg-creamTint shadow-pill text-[11px] font-semibold text-ink transition"
+                    >
+                      Org Chat
+                    </button>
+                  </div>
+
+                  <button
+                    id="btn-sec-filter"
+                    type="button"
+                    aria-label="Security filters"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-creamTint active:scale-95 shadow-pill flex items-center justify-center text-ink shrink-0 transition"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M4 6h16M7 12h10M10 18h4" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Heading -->
+                <h1 class="text-[28px] leading-none font-bold tracking-tight text-ink px-0.5">
+                  Devices
+                </h1>
+
+                <!-- Security Status Gauge Card -->
+                <div class="bg-white rounded-[24px] pt-3.5 pb-4 px-4 shadow-pill border border-black/[0.03] flex flex-col items-center">
+                  <h2 class="text-base font-bold text-ink">Security status</h2>
+
+                  <div class="relative w-48 h-24 mt-1 flex items-end justify-center">
+                    <svg viewBox="0 0 200 105" class="w-full h-full overflow-visible">
+                      <path
+                        d="M 22 94 A 78 78 0 0 1 178 94"
+                        fill="none"
+                        stroke="#F4EFE0"
+                        stroke-width="18"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        id="security-gauge-yellow"
+                        d="M 22 94 A 78 78 0 0 1 138 26"
+                        fill="none"
+                        stroke="#F8D43A"
+                        stroke-width="18"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        id="security-gauge-dark"
+                        d="M 152 36 A 78 78 0 0 1 178 94"
+                        fill="none"
+                        stroke="#1E1E1C"
+                        stroke-width="18"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+
+                    <div class="absolute bottom-0.5 flex flex-col items-center text-center">
+                      <span id="security-score-text" class="font-mono text-[26px] leading-none font-bold text-ink">
+                        78%
+                      </span>
+                      <span id="security-risk-label" class="text-[11px] font-medium text-muted mt-1">
+                        High Risk
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    id="btn-cycle-security"
+                    type="button"
+                    class="mt-2 text-[10px] font-mono font-semibold text-muted hover:text-ink transition"
+                  >
+                    Tap score to toggle audit state
+                  </button>
+                </div>
+
+                <!-- Dark Session History Card -->
+                <div class="bg-charcoal text-white rounded-[26px] p-4 shadow-phone flex-1 flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-[15px] font-bold tracking-tight">Session History</h2>
+                    <span class="font-mono text-base font-bold text-white/95">2/8</span>
+                  </div>
+
+                  <div id="session-history-list" class="space-y-2.5"></div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+    </div>
+
+    <footer class="realm-footer">
+      <div class="footer-project">
+        <span class="footer-name">TALON</span>
+      </div>
+
+      <div class="footer-credit">
+        DESIGNED &amp; DEVELOPED BY
+        <span class="footer-author">SINA REZAEI</span>
+      </div>
+
+      <div class="footer-brands">
+        <a href="https://starvixdev.github.io/" target="_blank" rel="noopener noreferrer">
+          STARVIXDEV
+        </a>
+
+        <span class="footer-divider">✦</span>
+
+        <a href="https://starvixhub.github.io/" target="_blank" rel="noopener noreferrer">
+          STARVIXHUB
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const employees = [
+      {
+        id: 'harry-bender',
+        name: 'Harry Bender',
+        role: 'Head of Design',
+        status: 'Invited',
+        department: 'Product',
+        country: 'Chicago',
+        flag: '🇺🇸',
+        salary: '$1,350',
+        startDate: 'Mar 13, 2023',
+        selected: false,
+        avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%232E3440'/><circle cx='32' cy='25' r='11' fill='%23E5B89B'/><path d='M14 56c2-11 10-17 18-17s16 6 18 17' fill='%231F242D'/><path d='M21 20c2-7 18-8 22 0-3-3-17-3-22 0z' fill='%23181A1F'/></svg>",
+      },
+      {
+        id: 'katy-fuller',
+        name: 'Katy Fuller',
+        role: 'Fullstack Engineer',
+        status: 'Invited',
+        department: 'Engineering',
+        country: 'Miami',
+        flag: '🇺🇸',
+        salary: '$1,500',
+        startDate: 'Oct 13, 2023',
+        selected: true,
+        avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23D8B49A'/><circle cx='32' cy='26' r='10.5' fill='%23F3C6A5'/><path d='M15 56c2-10 10-16 17-16s15 6 17 16' fill='%233B4252'/><path d='M20 24c0-9 6-14 12-14s12 5 12 14c0 6-2 10-3 12H23c-1-2-3-6-3-12z' fill='%238D5524'/></svg>",
+      },
+      {
+        id: 'jonathan-kelly',
+        name: 'Jonathan Kelly',
+        role: 'Mobile Lead',
+        status: 'Invited',
+        department: 'Product',
+        country: 'Austin',
+        flag: '🇺🇸',
+        salary: '$1,350',
+        startDate: 'Mar 13, 2023',
+        selected: false,
+        avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%233B4252'/><circle cx='32' cy='25' r='10.5' fill='%23E0AC8B'/><path d='M14 56c2-11 10-17 18-17s16 6 18 17' fill='%23242933'/><path d='M22 18c4-5 16-5 20 0-2-2-18-2-20 0z' fill='%232E231D'/></svg>",
+      },
+      {
+        id: 'billie-wright',
+        name: 'Billie Wright',
+        role: 'Product Manager',
+        status: 'Invited',
+        department: 'Operations',
+        country: 'Denver',
+        flag: '🇺🇸',
+        salary: '$1,420',
+        startDate: 'Jan 08, 2024',
+        selected: false,
+        avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%234C566A'/><circle cx='32' cy='26' r='10.5' fill='%23F1C2A1'/><path d='M15 56c2-10 10-16 17-16s15 6 17 16' fill='%232E3440'/></svg>",
+      },
+    ];
+
+    const sessionHistory = [
+      {
+        name: 'Harry Bender',
+        time: 'Sep 20, 17:30',
+        city: 'Chicago',
+        flag: '🇺🇸',
+        deviceType: 'desktop',
+        avatar: employees[0].avatar,
+      },
+      {
+        name: 'Katy Fuller',
+        time: 'Sep 20, 15:00',
+        city: 'New York',
+        flag: '🇺🇸',
+        deviceType: 'phone',
+        avatar: employees[1].avatar,
+      },
+      {
+        name: 'Jonathan Kelly',
+        time: 'Sep 20, 12:30',
+        city: 'Seattle',
+        flag: '🇺🇸',
+        deviceType: 'phone',
+        avatar: employees[2].avatar,
+      },
+      {
+        name: 'Billie Wright',
+        time: 'Sep 20, 11:00',
+        city: 'Denver',
+        flag: '🇺🇸',
+        deviceType: 'phone',
+        avatar: employees[3].avatar,
+      },
+      {
+        name: 'Sarah Page',
+        time: 'Sep 19, 16:45',
+        city: 'Boston',
+        flag: '🇺🇸',
+        deviceType: 'desktop',
+        avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%235E81AC'/><circle cx='32' cy='26' r='10.5' fill='%23F5CBA7'/><path d='M15 56c2-10 10-16 17-16s15 6 17 16' fill='%233B4252'/></svg>",
+      },
+      {
+        name: 'Erica Wyatt',
+        time: 'Sep 19, 14:30',
+        city: 'San Diego',
+        flag: '🇺🇸',
+        deviceType: 'phone',
+        avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%2388C0D0'/><circle cx='32' cy='26' r='10.5' fill='%23E5B89B'/><path d='M15 56c2-10 10-16 17-16s15 6 17 16' fill='%232E3440'/></svg>",
+      },
+    ];
+
+    let mapZoom = 1;
+    let highRiskState = true;
+    const toastTimers = {};
+
+    function showToast(panel, msg) {
+      const box = document.getElementById(`toast-${panel}`);
+      const label = document.getElementById(`toast-msg-${panel}`);
+      if (!box || !label) return;
+      label.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimers[panel]);
+      toastTimers[panel] = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 2100);
+    }
+
+    function renderPeopleList() {
+      const container = document.getElementById('people-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      employees.forEach((emp) => {
+        const card = document.createElement('div');
+        card.className = emp.selected
+          ? 'bg-goldAccent rounded-[24px] p-3.5 shadow-pill transition-colors'
+          : 'bg-white rounded-[24px] p-3.5 shadow-pill border border-black/[0.03] transition-colors';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${emp.avatar}" alt="${emp.name}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-black/10" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-ink truncate">${emp.name}</div>
+                <div class="text-[10.5px] ${emp.selected ? 'text-ink/80 font-medium' : 'text-muted'} truncate">${emp.role}</div>
+              </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${
+              emp.selected ? 'bg-white/95 text-ink' : 'bg-[#EEF6F0] text-emeraldStatus'
+            }">
+              <span class="w-1.5 h-1.5 rounded-full ${emp.selected ? 'bg-indigoStatus' : 'bg-emeraldStatus'}"></span>
+              ${emp.status}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-1">
+            <div>
+              <div class="text-[9.5px] ${emp.selected ? 'text-ink/70' : 'text-muted'}">Departament</div>
+              <div class="text-[11px] font-bold text-ink mt-0.5">${emp.department}</div>
+            </div>
+            <div>
+              <div class="text-[9.5px] ${emp.selected ? 'text-ink/70' : 'text-muted'}">Country</div>
+              <div class="text-[11px] font-bold text-ink mt-0.5 flex items-center gap-1">
+                <span>${emp.flag}</span>
+                <span>${emp.country}</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[9.5px] ${emp.selected ? 'text-ink/70' : 'text-muted'}">Salary</div>
+              <div class="font-mono text-[11px] font-bold text-ink mt-0.5">${emp.salary}</div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between">
+            <div class="text-[10px]">
+              <span class="${emp.selected ? 'text-ink/70' : 'text-muted'}">Start date</span>
+              <span class="font-bold text-ink ml-1">${emp.startDate}</span>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Select ${emp.name}"
+              class="w-4 h-4 rounded-[4px] flex items-center justify-center transition ${
+                emp.selected
+                  ? 'bg-charcoal text-white'
+                  : 'border border-black/25 bg-white hover:border-ink'
+              }"
+            >
+              ${
+                emp.selected
+                  ? `<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`
+                  : ''
+              }
+            </button>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          emp.selected = !emp.selected;
+          renderPeopleList();
+          showToast('people', `${emp.name} ${emp.selected ? 'selected' : 'unselected'}`);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderSessionHistory() {
+      const container = document.getElementById('session-history-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      sessionHistory.forEach((entry) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'w-full flex items-center justify-between gap-2 text-left hover:bg-white/[0.05] rounded-xl p-1 -mx-1 transition';
+
+        const badgeIcon =
+          entry.deviceType === 'desktop'
+            ? `<svg class="w-3 h-3 text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`
+            : `<svg class="w-3 h-3 text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-white/[0.08] flex items-center justify-center shrink-0">
+              ${badgeIcon}
+            </span>
+            <img src="${entry.avatar}" alt="${entry.name}" class="w-8 h-8 rounded-full object-cover shrink-0 border border-white/15" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${entry.name}</div>
+              <div class="font-mono text-[9.5px] text-white/55">${entry.time}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end shrink-0">
+            <span class="text-xs leading-none">${entry.flag}</span>
+            <span class="text-[9.5px] text-white/55 mt-1">${entry.city}</span>
+          </div>
+        `;
+
+        row.addEventListener('click', () => {
+          showToast('security', `${entry.name} • ${entry.city} (${entry.time})`);
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function wireInteractions() {
+      document.getElementById('btn-people-back')?.addEventListener('click', () => {
+        showToast('people', 'Workforce overview');
+      });
+
+      document.getElementById('btn-add-person')?.addEventListener('click', () => {
+        showToast('people', 'New team member invite queued');
+      });
+
+      document.getElementById('btn-filter-people')?.addEventListener('click', () => {
+        showToast('people', 'Showing Product & Engineering');
+      });
+
+      document.getElementById('btn-export-people')?.addEventListener('click', () => {
+        showToast('people', 'Exported directory CSV');
+      });
+
+      document.querySelectorAll('.kpi-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          showToast('people', pill.dataset.kpi);
+        });
+      });
+
+      document.querySelectorAll('.top-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = btn.closest('.device-card')?.dataset.preview === 'security-history' ? 'security' : 'map';
+          showToast(panel, `Opened ${btn.dataset.pill}`);
+        });
+      });
+
+      document.getElementById('btn-map-back')?.addEventListener('click', () => {
+        showToast('map', 'Returned to hardware fleet');
+      });
+
+      document.getElementById('btn-map-filter')?.addEventListener('click', () => {
+        showToast('map', 'Filtered active US sessions');
+      });
+
+      document.getElementById('card-macbook-pro')?.addEventListener('click', () => {
+        document.getElementById('active-device-name').textContent = 'MacBook Pro';
+        document.getElementById('active-device-ver').textContent = 'Version M4 Pro';
+        document.getElementById('active-device-loc').innerHTML = `<span class="inline-block w-3.5 h-2.5 rounded-[2px] bg-[#3C3B6E] border border-black/15"></span> Chicago, Illinois`;
+        showToast('map', 'Selected MacBook Pro (2 items)');
+      });
+
+      document.getElementById('card-iphone-pro')?.addEventListener('click', () => {
+        document.getElementById('active-device-name').textContent = 'iPhone 16 Pro';
+        document.getElementById('active-device-ver').textContent = 'iOS 18.2';
+        document.getElementById('active-device-loc').innerHTML = `<span class="inline-block w-3.5 h-2.5 rounded-[2px] bg-[#3C3B6E] border border-black/15"></span> Miami, Florida`;
+        showToast('map', 'Selected iPhone 16 Pro (4 items)');
+      });
+
+      const zoomGroup = document.getElementById('map-zoom-group');
+      document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+        mapZoom = Math.min(1.45, Number((mapZoom + 0.15).toFixed(2)));
+        if (zoomGroup) zoomGroup.style.transform = `scale(${mapZoom})`;
+        showToast('map', `Map zoom: ${Math.round(mapZoom * 100)}%`);
+      });
+
+      document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+        mapZoom = Math.max(0.85, Number((mapZoom - 0.15).toFixed(2)));
+        if (zoomGroup) zoomGroup.style.transform = `scale(${mapZoom})`;
+        showToast('map', `Map zoom: ${Math.round(mapZoom * 100)}%`);
+      });
+
+      document.querySelectorAll('#world-map-svg [data-region]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showToast('map', el.getAttribute('data-region'));
+        });
+      });
+
+      document.getElementById('btn-device-menu')?.addEventListener('click', () => {
+        showToast('map', 'Endpoint policy & lock options');
+      });
+
+      document.getElementById('btn-sec-back')?.addEventListener('click', () => {
+        showToast('security', 'Back to device overview');
+      });
+
+      document.getElementById('btn-sec-filter')?.addEventListener('click', () => {
+        showToast('security', 'Showing 8 recent auth sessions');
+      });
+
+      document.getElementById('btn-cycle-security')?.addEventListener('click', () => {
+        highRiskState = !highRiskState;
+        const scoreEl = document.getElementById('security-score-text');
+        const riskEl = document.getElementById('security-risk-label');
+        if (scoreEl && riskEl) {
+          scoreEl.textContent = highRiskState ? '78%' : '92%';
+          riskEl.textContent = highRiskState ? 'High Risk' : 'Low Risk';
+        }
+        showToast('security', highRiskState ? 'Security score: 78% (High Risk)' : 'Security score: 92% (Low Risk)');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPeopleList();
+      renderSessionHistory();
+      wireInteractions();
+    });
+  </script>
+</body>
+</html>
