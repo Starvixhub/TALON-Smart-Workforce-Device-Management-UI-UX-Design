@@ -1,6 +1,4 @@
- <p align="center">
-  <img src="TALON Smart Workforce & Device Management.png" alt="TALON | Smart Workforce & Device Management System" width="100%">
-</p>
+<p align="center"> <img src="TALON Workforce Management Showcase.png" alt="="TALON | Mobile Workforce & Device Management" width="100%"> </p>
 
 # TALON | Smart Workforce & Device Management UI/UX Design
 
@@ -63,9 +61,7 @@ The experience is organized around three core perspectives:
 
 The interface prioritizes clarity, usability, and visual consistency while maintaining a unified mobile experience.
 
-<p align="center">
-  <img src="TALON Smart Workforce & Device Management Showcase.png" alt="TALON | Smart Workforce & Device Management Showcase" width="100%">
-</p>
+<p align="center"> <img src="Talon Workforce Management Dashboard.png" alt="="TALON | Mobile Workforce & Device Management" width="100%"> </p>
 
 > **People, devices, and trust in one view.**
 
